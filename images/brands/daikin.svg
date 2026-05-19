@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 120" role="img" aria-labelledby="title">
+  <title id="title">Daikin</title>
+  <rect width="420" height="120" fill="#ffffff"/>
+  <path d="M0 0h420L300 120H0z" fill="#00a651"/>
+  <path d="M0 0h250L130 120H0z" fill="#007a3d"/>
+  <text x="206" y="76" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="800" fill="#ffffff" letter-spacing="4">DAIKIN</text>
+</svg>

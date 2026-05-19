@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 120" role="img" aria-labelledby="title">
+  <title id="title">York</title>
+  <rect width="420" height="120" rx="10" fill="#ffffff"/>
+  <path d="M50 25h320v70H50z" fill="#0a4f97"/>
+  <text x="210" y="77" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="56" font-weight="900" fill="#ffffff" letter-spacing="5">YORK</text>
+</svg>

@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Demotech Engineering Service - Premium HVAC, AC installation, industrial cooling and mechanical engineering solutions in Lagos, Nigeria."/>
+  <title>Demotech Engineering Service | HVAC Experts Lagos</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+
+<body>
+
+  <!-- SCROLL PROGRESS BAR -->
+  <div id="scrollProgress"></div>
+
+  <!-- LOADING SCREEN -->
+  <div id="loader">
+    <div class="loader-inner">
+      <img src="images/logo.png" alt="Demotech" class="loader-logo"
+        onerror="this.style.display='none'; document.getElementById('loader-text').style.display='block'"/>
+      <p id="loader-text" class="loader-fallback">DEMOTECH<br/><span>ENGINEERING</span></p>
+      <div class="loader-bar"><div id="loader-fill"></div></div>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════
+       NAVBAR
+  ════════════════════════════════════ -->
+  <header id="navbar">
+    <div class="nav-wrap">
+
+      <!-- LOGO -->
+      <a href="#home" class="nav-logo">
+        <!-- Replace src with your logo image path -->
+        <img src="images/logo.png" alt="Demotech Engineering" class="logo-img"
+          onerror="this.parentElement.innerHTML='<div class=\'logo-fallback\'><i class=\'fas fa-wind\'></i><span>DEMOTECH</span></div>'"/>
+      </a>
+
+      <!-- DESKTOP LINKS -->
+      <nav class="nav-links" id="desktopNav">
+        <a href="#home"        class="nl" data-section="home">Home</a>
+        <a href="#about"       class="nl" data-section="about">About</a>
+        <a href="#services"    class="nl" data-section="services">Services</a>
+        <a href="#brands"      class="nl" data-section="brands">Brands</a>
+        <a href="#projects"    class="nl" data-section="projects">Projects</a>
+        <a href="#quote"       class="nl" data-section="quote">Get Quote</a>
+        <a href="#contact"     class="nl" data-section="contact">Contact</a>
+      </nav>
+
+      <!-- RIGHT CONTROLS -->
+      <div class="nav-controls">
+
+        <!-- Search toggle -->
+        <button id="searchToggle" class="icon-btn" aria-label="Search">
+          <i class="fas fa-search"></i>
+        </button>
+
+        <!-- Dark mode toggle -->
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">
+          <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+
+        <!-- Live clock -->
+        <div class="nav-clock">
+          <i class="fas fa-clock"></i>
+          <span id="navTime">--:--</span>
+        </div>
+
+        <!-- Hamburger -->
+        <button id="hamburger" class="icon-btn hamburger-btn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- SEARCH BAR (slides down) -->
+    <div id="searchBar" class="search-bar-wrap search-closed">
+      <div class="search-inner">
+        <i class="fas fa-search search-icon-inside"></i>
+        <input type="text" id="searchInput" placeholder="Search services, projects, sections…" autocomplete="off"/>
+        <button id="searchClose" aria-label="Close search"><i class="fas fa-times"></i></button>
+      </div>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+
+    <!-- MOBILE MENU -->
+    <div id="mobileMenu" class="mobile-menu mobile-closed">
+      <a href="#home"     class="mob-link">Home</a>
+      <a href="#about"    class="mob-link">About</a>
+      <a href="#services" class="mob-link">Services</a>
+      <a href="#brands"   class="mob-link">Brands</a>
+      <a href="#projects" class="mob-link">Projects</a>
+      <a href="#quote"    class="mob-link">Get Quote</a>
+      <a href="#contact"  class="mob-link">Contact</a>
+    </div>
+  </header>
+
+
+  <!-- ════════════════════════════════════
+       HERO
+  ════════════════════════════════════ -->
+  <section id="home" class="hero-section">
+    <div class="hero-bg-anim"></div>
+    <div class="hero-grid-overlay"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge reveal">
+        <span class="badge-dot"></span>
+        <span>25+ Years of Engineering Excellence</span>
+      </div>
+
+      <h1 class="hero-h1 reveal">
+        Engineering Intelligent<br/>
+        <span class="hero-accent">Climate Solutions</span><br/>
+        for the Modern World
+      </h1>
+
+      <p class="hero-sub reveal">
+        Delivering advanced HVAC, industrial cooling, and mechanical engineering
+        systems for commercial and industrial infrastructure worldwide.
+      </p>
+
+      <div class="hero-actions reveal">
+        <a href="#quote"    class="btn-primary">Get Free Estimate <i class="fas fa-arrow-right"></i></a>
+        <a href="#projects" class="btn-ghost">View Our Work</a>
+      </div>
+
+      <!-- STATS ROW -->
+      <div class="hero-stats reveal">
+        <div class="hstat">
+          <span class="hstat-num" data-target="500">0</span><span class="hstat-plus">+</span>
+          <p>Projects Done</p>
+        </div>
+        <div class="hstat-div"></div>
+        <div class="hstat">
+          <span class="hstat-num" data-target="25">0</span><span class="hstat-plus">+</span>
+          <p>Years Experience</p>
+        </div>
+        <div class="hstat-div"></div>
+        <div class="hstat">
+          <span class="hstat-num" data-target="8">0</span><span class="hstat-plus"></span>
+          <p>Premium Brands</p>
+        </div>
+        <div class="hstat-div"></div>
+        <div class="hstat">
+          <span class="hstat-num" data-target="24">0</span><span class="hstat-plus">/7</span>
+          <p>Support</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll cue -->
+    <a href="#about" class="hero-scroll-cue">
+      <span>Scroll</span>
+      <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+    </a>
+  </section>
+
+
+  <!-- ════════════════════════════════════
+       TRUST BAR
+  ════════════════════════════════════ -->
+  <div class="trust-bar">
+    <div class="trust-track">
+      <!-- duplicated for infinite scroll -->
+      <div class="trust-items" id="trustItems">
+        <span><i class="fas fa-hard-hat"></i> HSE Compliant</span>
+        <span><i class="fas fa-bolt"></i> 24/7 Emergency</span>
+        <span><i class="fas fa-map-marker-alt"></i> Pan-Nigeria Coverage</span>
+        <span><i class="fas fa-certificate"></i> Certified Engineers</span>
+        <span><i class="fas fa-tools"></i> In-House Fabrication</span>
+        <span><i class="fas fa-shield-alt"></i> Quality Guaranteed</span>
+        <span><i class="fas fa-hard-hat"></i> HSE Compliant</span>
+        <span><i class="fas fa-bolt"></i> 24/7 Emergency</span>
+        <span><i class="fas fa-map-marker-alt"></i> Pan-Nigeria Coverage</span>
+        <span><i class="fas fa-certificate"></i> Certified Engineers</span>
+        <span><i class="fas fa-tools"></i> In-House Fabrication</span>
+        <span><i class="fas fa-shield-alt"></i> Quality Guaranteed</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════
+       ABOUT
+  ════════════════════════════════════ -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="sec-label">Who We Are</span>
+        <h2 class="sec-title">Built on a Foundation of<br/>Engineering Excellence</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-visual reveal">
+          <div class="about-img-box">
+            <!-- Replace with real company photo: <img src="images/team.jpg" …/> -->
+            <div class="about-img-placeholder">
+              <i class="fas fa-industry"></i>
+              <span>Demotech Engineering Service</span>
+            </div>
+            <div class="about-badge">
+              <span class="ab-num">25+</span>
+              <span class="ab-lbl">Years of Excellence</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-copy reveal">
+          <p class="about-para">
+            <strong>Demotech Engineering Service</strong> is Lagos's foremost HVAC and mechanical
+            engineering company with over 25 years of industry experience. From a single-office
+            operation in Lagos, we have grown into a full-service engineering company serving
+            clients across Nigeria.
+          </p>
+          <p class="about-para">
+            We are trusted by government bodies, multinationals, hospitality groups, and industrial
+            companies to design, supply, install, and maintain world-class climate control systems.
+            Our engineers combine international best practices with deep local knowledge.
+          </p>
+
+          <div class="about-values">
+            <div class="val-item">
+              <div class="val-icon"><i class="fas fa-drafting-compass"></i></div>
+              <div><h4>Precision</h4><p>Every installation engineered to exact specifications.</p></div>
+            </div>
+            <div class="val-item">
+              <div class="val-icon"><i class="fas fa-handshake"></i></div>
+              <div><h4>Reliability</h4><p>25 years of on-time delivery and follow-through.</p></div>
+            </div>
+            <div class="val-item">
+              <div class="val-icon"><i class="fas fa-award"></i></div>
+              <div><h4>Quality</h4><p>Only top-tier brands. Only certified technicians.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════
+       WHY CHOOSE US
+  ════════════════════════════════════ -->
+  <section id="why" class="section section-alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="sec-label">Why Demotech</span>
+        <h2 class="sec-title">Why Leading Companies<br/>Choose Us</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card glass-card reveal" data-searchable="experience trusted">
+          <div class="why-icon"><i class="fas fa-history"></i></div>
+          <h3>25+ Years of Experience</h3>
+          <p>Decades of proven expertise in complex HVAC and mechanical projects across Nigeria.</p>
+        </div>
+        <div class="why-card glass-card reveal" data-searchable="government projects tinubu">
+          <div class="why-icon"><i class="fas fa-landmark"></i></div>
+          <h3>Government-Trusted</h3>
+          <p>Contracted on high-profile state government projects including the Bola Tinubu Administrative Building.</p>
+        </div>
+        <div class="why-card glass-card reveal" data-searchable="brands quality daikin carrier">
+          <div class="why-icon"><i class="fas fa-medal"></i></div>
+          <h3>Premium Brands Only</h3>
+          <p>Authorised to supply and install Daikin, Carrier, Trane, Midea and other top-tier HVAC brands.</p>
+        </div>
+        <div class="why-card glass-card reveal" data-searchable="nationwide coverage states">
+          <div class="why-icon"><i class="fas fa-map"></i></div>
+          <h3>Nationwide Coverage</h3>
+          <p>Based in Lagos, operating across many states. We go where the project is.</p>
+        </div>
+        <div class="why-card glass-card reveal" data-searchable="emergency support 24/7">
+          <div class="why-icon"><i class="fas fa-bolt"></i></div>
+          <h3>24/7 Emergency Support</h3>
+          <p>Breakdowns don't follow business hours. Our team is available around the clock.</p>
+        </div>
+        <div class="why-card glass-card reveal" data-searchable="fabrication duct inhouse">
+          <div class="why-icon"><i class="fas fa-tools"></i></div>
+          <h3>In-House Fabrication</h3>
+          <p>We fabricate ductwork in-house to exact specifications — faster, cheaper, better.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════
+       SERVICES
+  ════════════════════════════════════ -->
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="sec-label">What We Do</span>
+        <h2 class="sec-title">Comprehensive HVAC &<br/>Engineering Services</h2>
+      </div>
+
+      <div class="services-grid" id="servicesGrid">
+
+        <div class="svc-card glass-card reveal" data-searchable="hvac installation systems">
+          <div class="svc-icon"><i class="fas fa-wind"></i></div>
+          <h3>HVAC Systems</h3>
+          <p>Full-scale HVAC system design, supply, and installation for any building type or scale.</p>
+          <a href="#quote" class="svc-link">Get Quote <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="svc-card glass-card reveal" data-searchable="ac supply installation">
+          <div class="svc-icon"><i class="fas fa-temperature-low"></i></div>
+          <h3>AC Supply & Installation</h3>
+          <p>Supply and professional installation of all AC types from leading global manufacturers.</p>
+          <a href="#quote" class="svc-link">Get Quote <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="svc-card glass-card reveal" data-searchable="repairs maintenance service">
+          <div class="svc-icon"><i class="fas fa-wrench"></i></div>
+          <h3>Repairs & Maintenance</h3>
+          <p>Scheduled preventive maintenance and rapid-response emergency repairs.</p>
+          <a href="#quote" class="svc-link">Get Quote <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="svc-card glass-card reveal" data-searchable="domestic residential home ac">
+          <div class="svc-icon"><i class="fas fa-home"></i></div>
+          <h3>Domestic AC Systems</h3>
+          <p>Premium home air conditioning solutions: wall splits, cassette, standing units.</p>
+          <a href="#quote" class="svc-link">Get Quote <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="svc-card glass-card reveal" data-searchable="commercial office building ac">
+          <div class="svc-icon"><i class="fas fa-building"></i></div>
+          <h3>Commercial AC Systems</h3>
+          <p>Large-scale commercial climate control for offices, malls, hotels, and institutions.</p>
+          <a href="#quote" class="svc-link">Get Quote <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="svc-card glass-card reveal" data-searchable="industrial cooling factory plant">
+          <div class="svc-icon"><i class="fas fa-industry"></i></div>
+          <h3>Industrial Cooling</h3>
+          <p>Heavy-duty cooling systems for manufacturing plants, data centres, and facilities.</p>
+          <a href="#quote" class="svc-link">Get Quote <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="svc-card glass-card reveal" data-searchable="ventilation fresh air systems">
+          <div class="svc-icon"><i class="fas fa-fan"></i></div>
+          <h3>Ventilation Systems</h3>
+          <p>Mechanical ventilation for air quality compliance, comfort, and fire safety.</p>
+          <a href="#quote" class="svc-link">Get Quote <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="svc-card glass-card reveal" data-searchable="duct fabrication sheet metal">
+          <div class="svc-icon"><i class="fas fa-layer-group"></i></div>
+          <h3>Duct Fabrication</h3>
+          <p>In-house precision sheet metal duct fabrication to exact engineering drawings.</p>
+          <a href="#quote" class="svc-link">Get Quote <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="svc-card glass-card reveal" data-searchable="mechanical engineering consultancy">
+          <div class="svc-icon"><i class="fas fa-cogs"></i></div>
+          <h3>Mechanical Engineering</h3>
+          <p>Broader mechanical engineering consultancy, project management, and technical services.</p>
+          <a href="#quote" class="svc-link">Get Quote <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════
+       BRANDS
+  ════════════════════════════════════ -->
+  <section id="brands" class="section section-alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="sec-label">Our Partners</span>
+        <h2 class="sec-title">Authorised to Supply &<br/>Install Premium Brands</h2>
+      </div>
+      <div class="brands-grid reveal">
+        <div class="brand-card glass-card" data-searchable="daikin brand">
+          <img src="images/brands/daikin.svg" alt="Daikin logo" class="brand-logo" loading="lazy"/>
+          <span>Daikin</span>
+        </div>
+        <div class="brand-card glass-card" data-searchable="midea brand">
+          <img src="images/brands/midea.svg" alt="Midea logo" class="brand-logo" loading="lazy"/>
+          <span>Midea</span>
+        </div>
+        <div class="brand-card glass-card" data-searchable="carrier brand">
+          <img src="images/brands/carrier.svg" alt="Carrier logo" class="brand-logo" loading="lazy"/>
+          <span>Carrier</span>
+        </div>
+        <div class="brand-card glass-card" data-searchable="trane brand">
+          <img src="images/brands/trane.svg" alt="Trane logo" class="brand-logo" loading="lazy"/>
+          <span>Trane</span>
+        </div>
+        <div class="brand-card glass-card" data-searchable="york brand">
+          <img src="images/brands/york.svg" alt="York logo" class="brand-logo" loading="lazy"/>
+          <span>York</span>
+        </div>
+        <div class="brand-card glass-card" data-searchable="toshiba brand">
+          <img src="images/brands/toshiba.svg" alt="Toshiba logo" class="brand-logo" loading="lazy"/>
+          <span>Toshiba</span>
+        </div>
+        <div class="brand-card glass-card" data-searchable="hisense brand">
+          <img src="images/brands/hisense.svg" alt="Hisense logo" class="brand-logo" loading="lazy"/>
+          <span>Hisense</span>
+        </div>
+        <div class="brand-card glass-card" data-searchable="gree brand">
+          <img src="images/brands/gree.svg" alt="Gree logo" class="brand-logo" loading="lazy"/>
+          <span>Gree</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════
+       PROJECTS
+  ════════════════════════════════════ -->
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="sec-label">Our Portfolio</span>
+        <h2 class="sec-title">Featured Engineering Projects</h2>
+      </div>
+
+      <div class="proj-filters reveal">
+        <button class="pfbtn active" data-filter="all">All</button>
+        <button class="pfbtn" data-filter="commercial">Commercial</button>
+        <button class="pfbtn" data-filter="government">Government</button>
+        <button class="pfbtn" data-filter="industrial">Industrial</button>
+        <button class="pfbtn" data-filter="maintenance">Maintenance</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+
+        <div class="proj-card glass-card reveal" data-category="government" data-searchable="tinubu administrative building alausa secretariat lagos">
+          <div class="proj-img">
+            <!-- Add real project photo: <img src="images/project-tinubu.jpg" …/> -->
+            <div class="proj-placeholder"><i class="fas fa-landmark"></i></div>
+            <span class="proj-tag">Government</span>
+          </div>
+          <div class="proj-info">
+            <h3>Bola Ahmed Tinubu Administrative Building</h3>
+            <p>Full HVAC installation and commissioning across the iconic Alausa Secretariat complex.</p>
+            <div class="proj-meta">
+              <span><i class="fas fa-map-marker-alt"></i> Alausa, Lagos</span>
+              <span><i class="fas fa-tools"></i> HVAC · Ductwork · Controls</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="proj-card glass-card reveal" data-category="government" data-searchable="lagos state revenue building government">
+          <div class="proj-img">
+            <div class="proj-placeholder"><i class="fas fa-university"></i></div>
+            <span class="proj-tag">Government</span>
+          </div>
+          <div class="proj-info">
+            <h3>Lagos State Revenue Building</h3>
+            <p>Complete climate control system design and installation for the Lagos State Revenue Service headquarters.</p>
+            <div class="proj-meta">
+              <span><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</span>
+              <span><i class="fas fa-tools"></i> Commercial HVAC · Ventilation</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="proj-card glass-card reveal" data-category="commercial" data-searchable="hotel commercial vrv vrf">
+          <div class="proj-img">
+            <div class="proj-placeholder"><i class="fas fa-hotel"></i></div>
+            <span class="proj-tag">Commercial</span>
+          </div>
+          <div class="proj-info">
+            <h3>5-Star Hotel HVAC Fit-Out</h3>
+            <p>VRV system across 12 floors and 200+ rooms — designed, installed, and commissioned.</p>
+            <div class="proj-meta">
+              <span><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</span>
+              <span><i class="fas fa-tools"></i> VRV/VRF · Ductwork</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="proj-card glass-card reveal" data-category="industrial" data-searchable="data centre industrial cooling precision">
+          <div class="proj-img">
+            <div class="proj-placeholder"><i class="fas fa-server"></i></div>
+            <span class="proj-tag">Industrial</span>
+          </div>
+          <div class="proj-info">
+            <h3>Data Centre Precision Cooling</h3>
+            <p>Mission-critical cooling with full redundancy for a Tier-3 data centre facility.</p>
+            <div class="proj-meta">
+              <span><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</span>
+              <span><i class="fas fa-tools"></i> Precision HVAC · Monitoring</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="proj-card glass-card reveal" data-category="maintenance" data-searchable="hospital maintenance contract repairs">
+          <div class="proj-img">
+            <div class="proj-placeholder"><i class="fas fa-clinic-medical"></i></div>
+            <span class="proj-tag">Maintenance</span>
+          </div>
+          <div class="proj-info">
+            <h3>Hospital HVAC Maintenance Contract</h3>
+            <p>Ongoing preventive maintenance and 24/7 emergency response for a 300-bed hospital.</p>
+            <div class="proj-meta">
+              <span><i class="fas fa-map-marker-alt"></i> Port Harcourt, Nigeria</span>
+              <span><i class="fas fa-tools"></i> Maintenance · Emergency</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="proj-card glass-card reveal" data-category="commercial" data-searchable="shopping mall commercial central hvac">
+          <div class="proj-img">
+            <div class="proj-placeholder"><i class="fas fa-shopping-bag"></i></div>
+            <span class="proj-tag">Commercial</span>
+          </div>
+          <div class="proj-info">
+            <h3>Shopping Mall Climate System</h3>
+            <p>25,000 sqm retail HVAC installation with zoned comfort control and central management.</p>
+            <div class="proj-meta">
+              <span><i class="fas fa-map-marker-alt"></i> Ibadan, Nigeria</span>
+              <span><i class="fas fa-tools"></i> Central HVAC · Ductwork</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════
+       SMART QUOTATION ESTIMATOR
+  ════════════════════════════════════ -->
+  <section id="quote" class="section section-alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="sec-label">Smart Estimator</span>
+        <h2 class="sec-title">Get Your Free<br/>Project Estimate</h2>
+        <p class="sec-desc">Fill in your requirements. Our system generates an instant ballpark estimate based on current Nigerian HVAC market rates.</p>
+      </div>
+
+      <div class="quote-layout">
+
+        <!-- FORM -->
+        <div class="quote-form-wrap glass-card reveal">
+          <form id="quoteForm" novalidate>
+
+            <div class="fgroup">
+              <label>Full Name <span class="req">*</span></label>
+              <input type="text" id="q-name" placeholder="e.g. Emeka Adeyemi" required/>
+            </div>
+
+            <div class="frow">
+              <div class="fgroup">
+                <label>Phone <span class="req">*</span></label>
+                <input type="tel" id="q-phone" placeholder="+234 800 000 0000" required/>
+              </div>
+              <div class="fgroup">
+                <label>Email</label>
+                <input type="email" id="q-email" placeholder="your@email.com"/>
+              </div>
+            </div>
+
+            <div class="frow">
+              <div class="fgroup">
+                <label>Project Type <span class="req">*</span></label>
+                <select id="q-type" required>
+                  <option value="" disabled selected>Select type</option>
+                  <option value="residential">Residential / Domestic</option>
+                  <option value="commercial">Commercial Building</option>
+                  <option value="industrial">Industrial Facility</option>
+                  <option value="government">Government / Institutional</option>
+                  <option value="maintenance">Maintenance Contract</option>
+                </select>
+              </div>
+              <div class="fgroup">
+                <label>AC / System Type <span class="req">*</span></label>
+                <select id="q-ac" required>
+                  <option value="" disabled selected>Select system</option>
+                  <option value="split">Wall Split AC</option>
+                  <option value="cassette">Cassette AC</option>
+                  <option value="standing">Standing / Floor AC</option>
+                  <option value="vrv">VRV / VRF System</option>
+                  <option value="central">Central HVAC</option>
+                  <option value="industrial">Industrial Cooling</option>
+                  <option value="ventilation">Ventilation System</option>
+                  <option value="duct">Duct Fabrication Only</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="frow">
+              <div class="fgroup">
+                <label>Quantity (Units) <span class="req">*</span></label>
+                <input type="number" id="q-qty" min="1" max="500" placeholder="e.g. 10" required/>
+              </div>
+              <div class="fgroup">
+                <label>Budget Range</label>
+                <select id="q-budget">
+                  <option value="" disabled selected>Select range</option>
+                  <option value="low">Under ₦1 million</option>
+                  <option value="mid">₦1M – ₦5M</option>
+                  <option value="high">₦5M – ₦20M</option>
+                  <option value="enterprise">₦20M+</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="frow">
+              <div class="fgroup">
+                <label>Project Location <span class="req">*</span></label>
+                <input type="text" id="q-location" placeholder="e.g. Victoria Island, Lagos" required/>
+              </div>
+              <div class="fgroup">
+                <label>Timeline</label>
+                <select id="q-timeline">
+                  <option value="" disabled selected>When do you need it?</option>
+                  <option value="urgent">Urgent (within 2 weeks)</option>
+                  <option value="month">Within 1 month</option>
+                  <option value="quarter">1 – 3 months</option>
+                  <option value="flexible">Flexible</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="fgroup">
+              <label>Installation Requirements</label>
+              <textarea id="q-install" rows="3" placeholder="Describe the space, floors, special needs, existing systems…"></textarea>
+            </div>
+
+            <div class="fgroup">
+              <label>Maintenance Needs</label>
+              <textarea id="q-maintain" rows="2" placeholder="Frequency of service, existing maintenance history…"></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary btn-full">
+              <i class="fas fa-calculator"></i> Generate My Estimate
+            </button>
+
+          </form>
+        </div>
+
+        <!-- ESTIMATE RESULT CARD -->
+        <div class="estimate-card glass-card reveal" id="estimateCard">
+          <div class="estimate-idle" id="estimateIdle">
+            <i class="fas fa-calculator idle-icon"></i>
+            <h3>Your Estimate Appears Here</h3>
+            <p>Fill in the form on the left and click "Generate My Estimate" to see your ballpark pricing.</p>
+          </div>
+
+          <!-- This is shown after form submission -->
+          <div class="estimate-result hidden" id="estimateResult">
+            <div class="est-header">
+              <img src="images/logo.png" alt="Demotech" class="est-logo"
+                onerror="this.outerHTML='<div class=\'est-logo-fallback\'>DES</div>'"/>
+              <div>
+                <h3>Demotech Engineering Service</h3>
+                <p id="est-date"></p>
+              </div>
+            </div>
+
+            <div class="est-client">
+              <p><strong>Client:</strong> <span id="est-client-name"></span></p>
+              <p><strong>Location:</strong> <span id="est-location"></span></p>
+              <p><strong>Project Type:</strong> <span id="est-proj-type"></span></p>
+            </div>
+
+            <div class="est-items" id="estItems"></div>
+
+            <div class="est-total">
+              <div class="est-total-row">
+                <span>Subtotal (Supply + Installation)</span>
+                <span id="est-subtotal"></span>
+              </div>
+              <div class="est-total-row">
+                <span>VAT (7.5%)</span>
+                <span id="est-vat"></span>
+              </div>
+              <div class="est-total-row est-grand">
+                <span>ESTIMATED TOTAL</span>
+                <span id="est-grand"></span>
+              </div>
+            </div>
+
+            <div class="est-disclaimer">
+              <i class="fas fa-info-circle"></i>
+              <p>This is an <strong>estimated quotation only</strong>. Final pricing is subject to site inspection, exact specifications, brand selection, and market rates at time of order. Contact us for a detailed formal quotation.</p>
+            </div>
+
+            <div class="est-actions">
+              <a href="tel:08023405118" class="btn-primary"><i class="fas fa-phone"></i> Call to Confirm</a>
+              <a href="https://wa.me/2348023405118" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════
+       TESTIMONIALS
+  ════════════════════════════════════ -->
+  <section id="testimonials" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="sec-label">Client Stories</span>
+        <h2 class="sec-title">What Our Clients Say</h2>
+      </div>
+
+      <div class="testi-slider reveal">
+        <div class="testi-track" id="testiTrack">
+
+          <div class="testi-card glass-card">
+            <div class="testi-stars">★★★★★</div>
+            <p>"Demotech handled our complete HVAC installation across the Alausa complex with extraordinary professionalism. Systems have been running perfectly since commissioning."</p>
+            <div class="testi-author">
+              <div class="testi-avatar">AO</div>
+              <div><strong>Adewale Okonkwo</strong><span>Facilities Director, Lagos State Government</span></div>
+            </div>
+          </div>
+
+          <div class="testi-card glass-card">
+            <div class="testi-stars">★★★★★</div>
+            <p>"We've been on a maintenance contract with Demotech for 4 years. Their technicians are responsive, knowledgeable, and always deliver. Zero downtime at our facility."</p>
+            <div class="testi-author">
+              <div class="testi-avatar">CI</div>
+              <div><strong>Chioma Ihejirika</strong><span>Operations Manager, Delta Foods Ltd</span></div>
+            </div>
+          </div>
+
+          <div class="testi-card glass-card">
+            <div class="testi-stars">★★★★★</div>
+            <p>"The VRV system Demotech installed in our hotel is world-class. They met our deadlines, worked cleanly, and the commissioning was flawless. Highly recommended."</p>
+            <div class="testi-author">
+              <div class="testi-avatar">MK</div>
+              <div><strong>Mohammed Kwara</strong><span>GM, Grand Continental Hotels</span></div>
+            </div>
+          </div>
+
+          <div class="testi-card glass-card">
+            <div class="testi-stars">★★★★★</div>
+            <p>"Fast response, fair pricing, and they know HVAC inside-out. We wouldn't use anyone else for our facilities across Lagos and Abuja."</p>
+            <div class="testi-author">
+              <div class="testi-avatar">FE</div>
+              <div><strong>Funmilayo Eze</strong><span>Estate Manager, Prime Realty Nigeria</span></div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="testi-controls">
+          <button class="testi-btn" id="testiPrev"><i class="fas fa-chevron-left"></i></button>
+          <div class="testi-dots" id="testiDots"></div>
+          <button class="testi-btn" id="testiNext"><i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════
+       CAREERS
+  ════════════════════════════════════ -->
+  <section id="careers" class="section section-alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="sec-label">Join the Team</span>
+        <h2 class="sec-title">Career Opportunities</h2>
+        <p class="sec-desc">We're always looking for skilled HVAC technicians, engineers, and support staff.</p>
+      </div>
+
+      <div class="careers-layout">
+        <div class="roles-col reveal">
+          <h3 class="col-heading">Current Openings</h3>
+
+          <div class="role-card glass-card">
+            <div class="role-top">
+              <h4>HVAC Technician</h4>
+              <span class="rtag">Full-Time</span><span class="rtag">Lagos</span>
+            </div>
+            <p>Min. 3 years HVAC installation experience. OND/HND Mechanical Engineering preferred.</p>
+          </div>
+
+          <div class="role-card glass-card">
+            <div class="role-top">
+              <h4>Mechanical Engineer</h4>
+              <span class="rtag">Full-Time</span><span class="rtag">Lagos / Nationwide</span>
+            </div>
+            <p>B.Eng Mechanical. COREN registration an advantage. Project management experience required.</p>
+          </div>
+
+          <div class="role-card glass-card">
+            <div class="role-top">
+              <h4>Site Supervisor</h4>
+              <span class="rtag">Contract</span><span class="rtag">Nationwide</span>
+            </div>
+            <p>HVAC or MEP project site supervision. HSE-aware and mobile.</p>
+          </div>
+
+          <div class="role-card glass-card">
+            <div class="role-top">
+              <h4>Duct Fabricator</h4>
+              <span class="rtag">Full-Time</span><span class="rtag">Lagos</span>
+            </div>
+            <p>Sheet metal duct fabrication to engineering drawings. Trade test required.</p>
+          </div>
+        </div>
+
+        <div class="careers-form-wrap glass-card reveal">
+          <h3 class="col-heading">Apply Now</h3>
+          <form id="careerForm" novalidate>
+            <div class="fgroup">
+              <label>Full Name <span class="req">*</span></label>
+              <input type="text" id="c-name" placeholder="Your full name" required/>
+            </div>
+            <div class="fgroup">
+              <label>Phone <span class="req">*</span></label>
+              <input type="tel" id="c-phone" placeholder="+234 800 000 0000" required/>
+            </div>
+            <div class="fgroup">
+              <label>Email</label>
+              <input type="email" id="c-email" placeholder="your@email.com"/>
+            </div>
+            <div class="fgroup">
+              <label>Position <span class="req">*</span></label>
+              <select id="c-pos" required>
+                <option value="" disabled selected>Select position</option>
+                <option>HVAC Technician</option>
+                <option>Mechanical Engineer</option>
+                <option>Site Supervisor</option>
+                <option>Duct Fabricator</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="fgroup">
+              <label>Years of Experience <span class="req">*</span></label>
+              <select id="c-exp" required>
+                <option value="" disabled selected>Select range</option>
+                <option>0–1 year</option>
+                <option>2–4 years</option>
+                <option>5–9 years</option>
+                <option>10+ years</option>
+              </select>
+            </div>
+            <div class="fgroup">
+              <label>Brief Background</label>
+              <textarea id="c-bio" rows="3" placeholder="Your skills, qualifications, and experience…"></textarea>
+            </div>
+            <button type="submit" class="btn-primary btn-full">
+              <i class="fas fa-paper-plane"></i> Submit Application
+            </button>
+            <div id="career-success" class="form-success hidden">
+              <i class="fas fa-check-circle"></i>
+              <div><strong>Application received!</strong><p>We'll review your profile and be in touch.</p></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════
+       CONTACT
+  ════════════════════════════════════ -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="sec-label">Contact Us</span>
+        <h2 class="sec-title">Get in Touch with<br/>Demotech Engineering</h2>
+      </div>
+
+      <div class="contact-layout">
+        <div class="contact-info reveal">
+
+          <div class="cinfo-card glass-card">
+            <div class="cinfo-icon"><i class="fas fa-phone-alt"></i></div>
+            <div>
+              <h4>Phone</h4>
+              <a href="tel:08023405118">080 2340 5118</a><br/>
+              <a href="tel:08187294443">081 8729 4443</a>
+            </div>
+          </div>
+
+          <div class="cinfo-card glass-card">
+            <div class="cinfo-icon"><i class="fab fa-whatsapp"></i></div>
+            <div>
+              <h4>WhatsApp</h4>
+              <a href="https://wa.me/2348023405118" target="_blank" rel="noopener">Chat with an engineer now</a>
+            </div>
+          </div>
+
+          <div class="cinfo-card glass-card">
+            <div class="cinfo-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <h4>Email</h4>
+              <a href="mailto:ganiyuademola3@gmail.com">ganiyuademola3@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="cinfo-card glass-card">
+            <div class="cinfo-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <h4>Location</h4>
+              <p>Lagos, Nigeria<br/><span class="coverage-note">Serving clients across all states</span></p>
+            </div>
+          </div>
+
+          <a href="https://wa.me/2348023405118" target="_blank" class="btn-whatsapp-lg">
+            <i class="fab fa-whatsapp"></i> Chat on WhatsApp Now
+          </a>
+
+        </div>
+
+        <div class="contact-form-wrap glass-card reveal">
+          <form id="contactForm" novalidate>
+            <div class="fgroup">
+              <label>Name <span class="req">*</span></label>
+              <input type="text" id="ct-name" placeholder="Your name" required/>
+            </div>
+            <div class="fgroup">
+              <label>Email <span class="req">*</span></label>
+              <input type="email" id="ct-email" placeholder="your@email.com" required/>
+            </div>
+            <div class="fgroup">
+              <label>Subject</label>
+              <input type="text" id="ct-sub" placeholder="e.g. HVAC Installation Enquiry"/>
+            </div>
+            <div class="fgroup">
+              <label>Message <span class="req">*</span></label>
+              <textarea id="ct-msg" rows="5" placeholder="Tell us about your project…" required></textarea>
+            </div>
+            <button type="submit" class="btn-primary btn-full">Send Message <i class="fas fa-arrow-right"></i></button>
+            <div id="contact-success" class="form-success hidden">
+              <i class="fas fa-check-circle"></i>
+              <div><strong>Message sent!</strong><p>We'll reply within one business day.</p></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════ -->
+  <footer id="footer">
+    <div class="footer-main">
+      <div class="container footer-grid">
+
+        <div class="footer-brand">
+          <img src="images/logo.png" alt="Demotech Engineering" class="footer-logo-img"
+            onerror="this.outerHTML='<div class=\'footer-logo-fallback\'>DES</div>'"/>
+          <p>Nigeria's trusted HVAC and mechanical engineering partner. 25+ years of delivering precision, quality, and reliability.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/2348023405118" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">HVAC Systems</a></li>
+            <li><a href="#services">AC Supply & Install</a></li>
+            <li><a href="#services">Industrial Cooling</a></li>
+            <li><a href="#services">Duct Fabrication</a></li>
+            <li><a href="#services">Ventilation</a></li>
+            <li><a href="#services">Maintenance</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#brands">Brands</a></li>
+            <li><a href="#careers">Careers</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#quote">Get a Quote</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="footer-contact">
+            <li><i class="fas fa-phone-alt"></i><a href="tel:08023405118">080 2340 5118</a></li>
+            <li><i class="fas fa-phone-alt"></i><a href="tel:08187294443">081 8729 4443</a></li>
+            <li><i class="fas fa-envelope"></i><a href="mailto:ganiyuademola3@gmail.com">ganiyuademola3@gmail.com</a></li>
+            <li><i class="fas fa-map-marker-alt"></i><span>Lagos, Nigeria</span></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; 2026 Demotech Engineering Service. All rights reserved.</p>
+        <p>HVAC &middot; Mechanical Engineering &middot; Lagos, Nigeria &middot; Built by @sirpelzbuild</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- FLOATING WHATSAPP -->
+  <a href="https://wa.me/2348023405118" target="_blank" class="float-wa" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+    <span class="wa-tooltip">Chat with us</span>
+  </a>
+
+  <!-- BACK TO TOP -->
+  <button id="backToTop" aria-label="Back to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
