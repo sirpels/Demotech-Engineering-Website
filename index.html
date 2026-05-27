@@ -20,7 +20,7 @@
   <!-- LOADING SCREEN -->
   <div id="loader">
     <div class="loader-inner">
-      <img src="images/logo.png" alt="Demotech" class="loader-logo"
+      <img src="images/demotech-logo-removebg-preview.png" alt="Demotech" class="loader-logo"
         onerror="this.style.display='none'; document.getElementById('loader-text').style.display='block'"/>
       <p id="loader-text" class="loader-fallback">DEMOTECH<br/><span>ENGINEERING</span></p>
       <div class="loader-bar"><div id="loader-fill"></div></div>
@@ -36,8 +36,7 @@
 
       <!-- LOGO -->
       <a href="#home" class="nav-logo">
-        <!-- Replace src with your logo image path -->
-        <img src="images/logo.png" alt="Demotech Engineering" class="logo-img"
+        <img src="images/demotech-logo-removebg-preview.png" alt="Demotech Engineering" class="logo-img"
           onerror="this.parentElement.innerHTML='<div class=\'logo-fallback\'><i class=\'fas fa-wind\'></i><span>DEMOTECH</span></div>'"/>
       </a>
 
@@ -106,10 +105,15 @@
        HERO
   ════════════════════════════════════ -->
   <section id="home" class="hero-section">
+    <img src="images/demo-hero.jpg" alt="" class="hero-bg-image" aria-hidden="true"/>
     <div class="hero-bg-anim"></div>
     <div class="hero-grid-overlay"></div>
 
     <div class="hero-content">
+      <div class="hero-brand-mark reveal">
+        <img src="images/demotech-logo-removebg-preview.png" alt="Demotech Engineering Service logo" class="logo-img"/>
+      </div>
+
       <div class="hero-badge reveal">
         <span class="badge-dot"></span>
         <span>25+ Years of Engineering Excellence</span>
@@ -202,7 +206,7 @@
           <div class="about-img-box">
             <!-- Replace with real company photo: <img src="images/team.jpg" …/> -->
             <div class="about-img-placeholder">
-              <i class="fas fa-industry"></i>
+              <img src="images/demotech-logo-removebg-preview.png" alt="Demotech Engineering Service logo" class="about-brand-logo"/>
               <span>Demotech Engineering Service</span>
             </div>
             <div class="about-badge">
@@ -303,6 +307,7 @@
       <div class="services-grid" id="servicesGrid">
 
         <div class="svc-card glass-card reveal" data-searchable="hvac installation systems">
+          <img src="images/demo-hero.jpg" alt="HVAC ductwork installation" class="svc-photo" loading="lazy"/>
           <div class="svc-icon"><i class="fas fa-wind"></i></div>
           <h3>HVAC Systems</h3>
           <p>Full-scale HVAC system design, supply, and installation for any building type or scale.</p>
@@ -310,6 +315,7 @@
         </div>
 
         <div class="svc-card glass-card reveal" data-searchable="ac supply installation">
+          <img src="https://images.pexels.com/photos/7347538/pexels-photo-7347538.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Technician installing an air conditioner" class="svc-photo" loading="lazy"/>
           <div class="svc-icon"><i class="fas fa-temperature-low"></i></div>
           <h3>AC Supply & Installation</h3>
           <p>Supply and professional installation of all AC types from leading global manufacturers.</p>
@@ -317,6 +323,7 @@
         </div>
 
         <div class="svc-card glass-card reveal" data-searchable="repairs maintenance service">
+          <img src="https://images.pexels.com/photos/5463580/pexels-photo-5463580.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Air conditioner repair and maintenance" class="svc-photo" loading="lazy"/>
           <div class="svc-icon"><i class="fas fa-wrench"></i></div>
           <h3>Repairs & Maintenance</h3>
           <p>Scheduled preventive maintenance and rapid-response emergency repairs.</p>
@@ -324,6 +331,7 @@
         </div>
 
         <div class="svc-card glass-card reveal" data-searchable="domestic residential home ac">
+          <img src="https://images.pexels.com/photos/32497161/pexels-photo-32497161.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Residential outdoor HVAC unit inspection" class="svc-photo" loading="lazy"/>
           <div class="svc-icon"><i class="fas fa-home"></i></div>
           <h3>Domestic AC Systems</h3>
           <p>Premium home air conditioning solutions: wall splits, cassette, standing units.</p>
@@ -331,6 +339,7 @@
         </div>
 
         <div class="svc-card glass-card reveal" data-searchable="commercial office building ac">
+          <img src="images/demo-hero.jpg" alt="Commercial HVAC duct installation" class="svc-photo" loading="lazy"/>
           <div class="svc-icon"><i class="fas fa-building"></i></div>
           <h3>Commercial AC Systems</h3>
           <p>Large-scale commercial climate control for offices, malls, hotels, and institutions.</p>
@@ -338,6 +347,7 @@
         </div>
 
         <div class="svc-card glass-card reveal" data-searchable="industrial cooling factory plant">
+          <img src="https://images.pexels.com/photos/6471914/pexels-photo-6471914.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Technician checking HVAC cooling equipment" class="svc-photo" loading="lazy"/>
           <div class="svc-icon"><i class="fas fa-industry"></i></div>
           <h3>Industrial Cooling</h3>
           <p>Heavy-duty cooling systems for manufacturing plants, data centres, and facilities.</p>
@@ -345,6 +355,7 @@
         </div>
 
         <div class="svc-card glass-card reveal" data-searchable="ventilation fresh air systems">
+          <img src="images/demo-hero.jpg" alt="Ventilation ductwork on site" class="svc-photo" loading="lazy"/>
           <div class="svc-icon"><i class="fas fa-fan"></i></div>
           <h3>Ventilation Systems</h3>
           <p>Mechanical ventilation for air quality compliance, comfort, and fire safety.</p>
@@ -352,6 +363,7 @@
         </div>
 
         <div class="svc-card glass-card reveal" data-searchable="duct fabrication sheet metal">
+          <img src="images/demo-hero.jpg" alt="Sheet metal ductwork fabrication and installation" class="svc-photo" loading="lazy"/>
           <div class="svc-icon"><i class="fas fa-layer-group"></i></div>
           <h3>Duct Fabrication</h3>
           <p>In-house precision sheet metal duct fabrication to exact engineering drawings.</p>
@@ -359,6 +371,7 @@
         </div>
 
         <div class="svc-card glass-card reveal" data-searchable="mechanical engineering consultancy">
+          <img src="https://images.pexels.com/photos/32588555/pexels-photo-32588555.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Technician performing air conditioning maintenance" class="svc-photo" loading="lazy"/>
           <div class="svc-icon"><i class="fas fa-cogs"></i></div>
           <h3>Mechanical Engineering</h3>
           <p>Broader mechanical engineering consultancy, project management, and technical services.</p>
@@ -440,7 +453,7 @@
         <div class="proj-card glass-card reveal" data-category="government" data-searchable="tinubu administrative building alausa secretariat lagos">
           <div class="proj-img">
             <!-- Add real project photo: <img src="images/project-tinubu.jpg" …/> -->
-            <div class="proj-placeholder"><i class="fas fa-landmark"></i></div>
+            <img src="images/demo-hero.jpg" alt="Government HVAC ductwork project" loading="lazy"/>
             <span class="proj-tag">Government</span>
           </div>
           <div class="proj-info">
@@ -455,7 +468,7 @@
 
         <div class="proj-card glass-card reveal" data-category="government" data-searchable="lagos state revenue building government">
           <div class="proj-img">
-            <div class="proj-placeholder"><i class="fas fa-university"></i></div>
+            <img src="https://images.pexels.com/photos/32497161/pexels-photo-32497161.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Outdoor HVAC inspection for a public building" loading="lazy"/>
             <span class="proj-tag">Government</span>
           </div>
           <div class="proj-info">
@@ -470,7 +483,7 @@
 
         <div class="proj-card glass-card reveal" data-category="commercial" data-searchable="hotel commercial vrv vrf">
           <div class="proj-img">
-            <div class="proj-placeholder"><i class="fas fa-hotel"></i></div>
+            <img src="https://images.pexels.com/photos/7347538/pexels-photo-7347538.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Commercial air conditioning installation" loading="lazy"/>
             <span class="proj-tag">Commercial</span>
           </div>
           <div class="proj-info">
@@ -485,7 +498,7 @@
 
         <div class="proj-card glass-card reveal" data-category="industrial" data-searchable="data centre industrial cooling precision">
           <div class="proj-img">
-            <div class="proj-placeholder"><i class="fas fa-server"></i></div>
+            <img src="https://images.pexels.com/photos/6471914/pexels-photo-6471914.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Industrial cooling equipment service" loading="lazy"/>
             <span class="proj-tag">Industrial</span>
           </div>
           <div class="proj-info">
@@ -500,7 +513,7 @@
 
         <div class="proj-card glass-card reveal" data-category="maintenance" data-searchable="hospital maintenance contract repairs">
           <div class="proj-img">
-            <div class="proj-placeholder"><i class="fas fa-clinic-medical"></i></div>
+            <img src="https://images.pexels.com/photos/5463580/pexels-photo-5463580.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Preventive air conditioning maintenance" loading="lazy"/>
             <span class="proj-tag">Maintenance</span>
           </div>
           <div class="proj-info">
@@ -515,7 +528,7 @@
 
         <div class="proj-card glass-card reveal" data-category="commercial" data-searchable="shopping mall commercial central hvac">
           <div class="proj-img">
-            <div class="proj-placeholder"><i class="fas fa-shopping-bag"></i></div>
+            <img src="images/demo-hero.jpg" alt="Central HVAC ductwork for commercial space" loading="lazy"/>
             <span class="proj-tag">Commercial</span>
           </div>
           <div class="proj-info">
@@ -656,7 +669,7 @@
           <!-- This is shown after form submission -->
           <div class="estimate-result hidden" id="estimateResult">
             <div class="est-header">
-              <img src="images/logo.png" alt="Demotech" class="est-logo"
+              <img src="images/demotech-logo-removebg-preview.png" alt="Demotech" class="est-logo"
                 onerror="this.outerHTML='<div class=\'est-logo-fallback\'>DES</div>'"/>
               <div>
                 <h3>Demotech Engineering Service</h3>
@@ -957,7 +970,7 @@
       <div class="container footer-grid">
 
         <div class="footer-brand">
-          <img src="images/logo.png" alt="Demotech Engineering" class="footer-logo-img"
+          <img src="images/demotech-logo-removebg-preview.png" alt="Demotech Engineering" class="footer-logo-img"
             onerror="this.outerHTML='<div class=\'footer-logo-fallback\'>DES</div>'"/>
           <p>Nigeria's trusted HVAC and mechanical engineering partner. 25+ years of delivering precision, quality, and reliability.</p>
           <div class="footer-socials">

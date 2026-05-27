@@ -1,56 +1,58 @@
-document.addEventListener("DOMContentLoaded", () => {
+﻿document.addEventListener("DOMContentLoaded", () => {
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
-  const navbar = $("#navbar");
   const html = document.documentElement;
+  const body = document.body;
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Loading screen */
+  const navbar = $("#navbar");
   const loader = $("#loader");
   const loaderFill = $("#loader-fill");
+  const backToTop = $("#backToTop");
+  const searchToggle = $("#searchToggle");
+  const searchBar = $("#searchBar");
+  const searchInput = $("#searchInput");
+  const searchClose = $("#searchClose");
+  const searchResults = $("#searchResults");
+  const mobileMenu = $("#mobileMenu");
+  const hamburger = $("#hamburger");
+  const themeToggle = $("#themeToggle");
+  const themeIcon = $("#themeIcon");
+  const navTime = $("#navTime");
+
+  const searchableCards = $$('[data-searchable]');
+  const navLinks = $$(".nl");
+  const mobileLinks = $$(".mob-link");
+  const sections = $$('section[id]');
+
   if (loaderFill) {
     requestAnimationFrame(() => {
       loaderFill.style.width = "100%";
     });
   }
 
-  window.addEventListener("load", () => {
-    window.setTimeout(() => {
-      loader?.classList.add("loader-hidden");
-    }, 450);
-  });
-
-  window.setTimeout(() => {
-    loader?.classList.add("loader-hidden");
-  }, 2200);
-
-  /* Navbar state, scroll progress and back-to-top */
-  const scrollProgress = $("#scrollProgress");
-  const backToTop = $("#backToTop");
+  const hideLoader = () => loader?.classList.add("loader-hidden");
+  window.addEventListener("load", () => window.setTimeout(hideLoader, 480));
+  window.setTimeout(hideLoader, 2400);
 
   const updateScrollUi = () => {
     const scrollable = document.documentElement.scrollHeight - window.innerHeight;
     const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
 
-    navbar?.classList.toggle("scrolled", window.scrollY > 24);
-    if (scrollProgress) scrollProgress.style.width = `${Math.min(progress, 100)}%`;
-    backToTop?.classList.toggle("show", window.scrollY > 520);
+    navbar?.classList.toggle("scrolled", window.scrollY > 26);
+    if (backToTop) backToTop.classList.toggle("show", window.scrollY > 520);
+    if ($("#scrollProgress")) $("#scrollProgress").style.width = `${Math.min(progress, 100)}%`;
   };
 
   updateScrollUi();
   window.addEventListener("scroll", updateScrollUi, { passive: true });
 
-  backToTop?.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
-  });
-
-  /* Smooth internal links */
-  $$('a[href^="#"]').forEach((link) => {
+  const navTargets = $$('a[href^="#"]');
+  navTargets.forEach((link) => {
     link.addEventListener("click", (event) => {
       const targetId = link.getAttribute("href");
       if (!targetId || targetId === "#") return;
-
       const target = $(targetId);
       if (!target) return;
 
@@ -61,16 +63,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  /* Mobile navigation */
-  const hamburger = $("#hamburger");
-  const mobileMenu = $("#mobileMenu");
-
   const closeMobileMenu = () => {
     hamburger?.classList.remove("open");
     mobileMenu?.classList.remove("mobile-open");
     mobileMenu?.classList.add("mobile-closed");
     navbar?.classList.remove("menu-active");
-    document.body.classList.remove("menu-open");
+    body.classList.remove("menu-open");
     hamburger?.setAttribute("aria-expanded", "false");
   };
 
@@ -81,43 +79,32 @@ document.addEventListener("DOMContentLoaded", () => {
     mobileMenu?.classList.toggle("mobile-open", willOpen);
     mobileMenu?.classList.toggle("mobile-closed", !willOpen);
     navbar?.classList.toggle("menu-active", willOpen);
-    document.body.classList.toggle("menu-open", willOpen);
+    body.classList.toggle("menu-open", willOpen);
     hamburger.setAttribute("aria-expanded", String(willOpen));
   });
 
-  $$(".mob-link").forEach((link) => link.addEventListener("click", closeMobileMenu));
+  mobileLinks.forEach((link) => link.addEventListener("click", closeMobileMenu));
 
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      closeMobileMenu();
+  document.addEventListener("click", (event) => {
+    const path = event.composedPath ? event.composedPath() : event.path || [];
+    const clickedOutsideSearch = searchBar && !path.includes(searchBar) && !path.includes(searchToggle);
+    const clickedOutsideMenu = mobileMenu && !path.includes(mobileMenu) && !path.includes(hamburger);
+
+    if (searchBar?.classList.contains("search-open") && clickedOutsideSearch) {
       closeSearch();
     }
-  });
 
-  /* Dark / light mode */
-  const themeToggle = $("#themeToggle");
-  const themeIcon = $("#themeIcon");
-  const storedTheme = localStorage.getItem("demotech-theme");
-  const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    if (mobileMenu?.classList.contains("mobile-open") && clickedOutsideMenu) {
+      closeMobileMenu();
+    }
+  });
 
   const setTheme = (theme) => {
     html.setAttribute("data-theme", theme);
-    localStorage.setItem("demotech-theme", theme);
-    if (themeIcon) {
-      themeIcon.className = theme === "dark" ? "fas fa-sun" : "fas fa-moon";
-    }
-    themeToggle?.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} mode`);
   };
 
-  setTheme(storedTheme || html.getAttribute("data-theme") || systemTheme);
+  setTheme("light");
 
-  themeToggle?.addEventListener("click", () => {
-    const nextTheme = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    setTheme(nextTheme);
-  });
-
-  /* Live Lagos / Nigerian time */
-  const navTime = $("#navTime");
   const updateLagosTime = () => {
     if (!navTime) return;
     navTime.textContent = new Intl.DateTimeFormat("en-NG", {
@@ -125,14 +112,13 @@ document.addEventListener("DOMContentLoaded", () => {
       hour: "2-digit",
       minute: "2-digit",
       second: "2-digit",
-      hour12: false
+      hour12: false,
     }).format(new Date());
   };
 
   updateLagosTime();
   window.setInterval(updateLagosTime, 1000);
 
-  /* Reveal animation */
   const revealItems = $$(".reveal");
   if ("IntersectionObserver" in window && !prefersReducedMotion) {
     const revealObserver = new IntersectionObserver((entries) => {
@@ -147,11 +133,6 @@ document.addEventListener("DOMContentLoaded", () => {
   } else {
     revealItems.forEach((item) => item.classList.add("in-view"));
   }
-
-  /* Active section links */
-  const navLinks = $$(".nl");
-  const mobileLinks = $$(".mob-link");
-  const sections = $$("section[id]");
 
   const setActiveLink = (id) => {
     [...navLinks, ...mobileLinks].forEach((link) => {
@@ -170,30 +151,24 @@ document.addEventListener("DOMContentLoaded", () => {
     sections.forEach((section) => sectionObserver.observe(section));
   }
 
-  /* Hero counters */
   const counters = $$(".hstat-num");
   const runCounter = (counter) => {
     if (counter.dataset.counted === "true") return;
     counter.dataset.counted = "true";
-
     const target = Number.parseInt(counter.dataset.target || "0", 10);
     if (!Number.isFinite(target)) return;
-
     if (prefersReducedMotion) {
       counter.textContent = target;
       return;
     }
-
-    const duration = 1500;
+    const duration = 1600;
     const start = performance.now();
-
     const animate = (time) => {
       const elapsed = Math.min((time - start) / duration, 1);
       const eased = 1 - Math.pow(1 - elapsed, 3);
       counter.textContent = Math.round(target * eased).toLocaleString("en-NG");
       if (elapsed < 1) requestAnimationFrame(animate);
     };
-
     requestAnimationFrame(animate);
   };
 
@@ -211,57 +186,42 @@ document.addEventListener("DOMContentLoaded", () => {
     counters.forEach(runCounter);
   }
 
-  /* Search services, brands and projects */
-  const searchToggle = $("#searchToggle");
-  const searchBar = $("#searchBar");
-  const searchInput = $("#searchInput");
-  const searchClose = $("#searchClose");
-  const searchResults = $("#searchResults");
-  const searchableCards = $$("[data-searchable]");
-
-  const getCardTitle = (card) => card.querySelector("h3, h4")?.textContent.trim()
-    || card.textContent.trim().split("\n")[0]
-    || "Demotech result";
-
+  const getCardTitle = (card) => card.querySelector("h3, h4")?.textContent.trim() || card.textContent.trim().split("\n")[0] || "Demotech result";
   const getCardSection = (card) => card.closest("section")?.id || "home";
 
   const openSearch = () => {
     searchBar?.classList.remove("search-closed");
     searchBar?.classList.add("search-open");
     navbar?.classList.add("search-active");
-    document.body.classList.add("search-modal-open");
+    body.classList.add("search-modal-open");
     window.setTimeout(() => searchInput?.focus(), 80);
   };
 
-  function closeSearch() {
+  const closeSearch = () => {
     searchBar?.classList.remove("search-open");
     searchBar?.classList.add("search-closed");
     navbar?.classList.remove("search-active");
-    document.body.classList.remove("search-modal-open");
+    body.classList.remove("search-modal-open");
     if (searchInput) searchInput.value = "";
     searchableCards.forEach((card) => card.classList.remove("is-search-hidden"));
     renderSearchResults("");
-  }
+  };
 
   const renderSearchResults = (query) => {
     if (!searchResults) return;
     searchResults.innerHTML = "";
-
     if (!query) {
       searchResults.innerHTML = '<div class="search-empty">Type to search services, brands and projects.</div>';
       return;
     }
-
     const matches = searchableCards.filter((card) => {
       const haystack = `${card.textContent} ${card.dataset.searchable || ""}`.toLowerCase();
       return haystack.includes(query);
     });
-
     if (!matches.length) {
       searchResults.innerHTML = '<div class="search-empty">No matching services or projects found.</div>';
       return;
     }
-
     matches.slice(0, 8).forEach((card) => {
       const section = getCardSection(card);
       const item = document.createElement("a");
@@ -283,14 +243,12 @@ document.addEventListener("DOMContentLoaded", () => {
   searchInput?.addEventListener("input", () => {
     const query = searchInput.value.trim().toLowerCase();
     renderSearchResults(query);
-
     searchableCards.forEach((card) => {
       const haystack = `${card.textContent} ${card.dataset.searchable || ""}`.toLowerCase();
       card.classList.toggle("is-search-hidden", Boolean(query) && !haystack.includes(query));
     });
   });
 
-  /* Project filters */
   const filterButtons = $$(".pfbtn");
   const projectCards = $$(".proj-card[data-category]");
 
@@ -298,7 +256,6 @@ document.addEventListener("DOMContentLoaded", () => {
     button.addEventListener("click", () => {
       const filter = button.dataset.filter || "all";
       filterButtons.forEach((item) => item.classList.toggle("active", item === button));
-
       projectCards.forEach((card) => {
         const matches = filter === "all" || card.dataset.category === filter;
         card.classList.toggle("is-filtered", !matches);
@@ -306,60 +263,19 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  /* Quote estimator */
   const quoteForm = $("#quoteForm");
   const estimateIdle = $("#estimateIdle");
   const estimateResult = $("#estimateResult");
 
   const pricing = {
-    split: {
-      label: "Wall Split AC installation",
-      equipment: 520000,
-      install: 95000,
-      maintenance: 45000
-    },
-    cassette: {
-      label: "Cassette AC system",
-      equipment: 1250000,
-      install: 180000,
-      maintenance: 75000
-    },
-    "standing-floor": {
-      label: "Standing / floor AC system",
-      equipment: 1450000,
-      install: 170000,
-      maintenance: 85000
-    },
-    ducted: {
-      label: "Ducted AC system",
-      equipment: 2600000,
-      install: 520000,
-      maintenance: 180000
-    },
-    vrf: {
-      label: "VRF / VRV system",
-      equipment: 4500000,
-      install: 950000,
-      maintenance: 320000
-    },
-    industrial: {
-      label: "Industrial cooling system",
-      equipment: 9500000,
-      install: 2200000,
-      maintenance: 650000
-    },
-    ventilation: {
-      label: "Ventilation system",
-      equipment: 850000,
-      install: 320000,
-      maintenance: 90000
-    },
-    maintenance: {
-      label: "Repairs / maintenance service",
-      equipment: 0,
-      install: 180000,
-      maintenance: 95000
-    }
+    split: { label: "Wall Split AC installation", equipment: 520000, install: 95000, maintenance: 45000 },
+    cassette: { label: "Cassette AC system", equipment: 1250000, install: 180000, maintenance: 75000 },
+    standing: { label: "Standing / Floor AC system", equipment: 1450000, install: 170000, maintenance: 85000 },
+    vrv: { label: "VRV / VRF system", equipment: 4500000, install: 950000, maintenance: 320000 },
+    central: { label: "Central HVAC system", equipment: 2600000, install: 520000, maintenance: 180000 },
+    industrial: { label: "Industrial cooling solution", equipment: 9500000, install: 2200000, maintenance: 650000 },
+    ventilation: { label: "Ventilation system", equipment: 850000, install: 320000, maintenance: 90000 },
+    duct: { label: "Duct fabrication & installation", equipment: 420000, install: 125000, maintenance: 65000 },
   };
 
   const projectMultipliers = {
@@ -367,74 +283,114 @@ document.addEventListener("DOMContentLoaded", () => {
     commercial: 1.16,
     industrial: 1.34,
     government: 1.22,
-    maintenance: 0.82
+    maintenance: 0.88,
   };
 
   const budgetMultipliers = {
-    low: 0.95,
+    low: 0.92,
     mid: 1,
     high: 1.08,
-    enterprise: 1.16
+    enterprise: 1.16,
   };
 
   const formatNaira = (amount) => new Intl.NumberFormat("en-NG", {
     style: "currency",
     currency: "NGN",
-    maximumFractionDigits: 0
+    maximumFractionDigits: 0,
   }).format(Math.round(amount));
 
   const getSelectedText = (select) => select?.selectedOptions?.[0]?.textContent.trim() || "Not selected";
+
+  const determineInstallationFactor = (text = "") => {
+    const normalized = text.toLowerCase();
+    if (/roof|high|multi-?storey|complex|commercial|industrial/.test(normalized)) return 1.18;
+    if (/standard|existing|flat|simple|routine/.test(normalized)) return 1;
+    return 1.05;
+  };
 
   const calculateEstimate = () => {
     const acType = $("#q-ac")?.value;
     const projectType = $("#q-type")?.value;
     const budget = $("#q-budget")?.value;
     const qty = Math.max(1, Number.parseInt($("#q-qty")?.value || "1", 10));
+    const installText = $("#q-install")?.value || "";
+
     const base = pricing[acType] || pricing.split;
     const projectMultiplier = projectMultipliers[projectType] || 1;
     const budgetMultiplier = budgetMultipliers[budget] || 1;
-    const multiplier = projectMultiplier * budgetMultiplier;
+    const installationFactor = determineInstallationFactor(installText);
 
-    const equipment = base.equipment * qty * multiplier;
-    const installation = base.install * qty * multiplier;
+    const equipment = base.equipment * qty * projectMultiplier * budgetMultiplier;
+    const installation = base.install * qty * installationFactor;
     const maintenance = base.maintenance * Math.max(1, Math.ceil(qty / 2)) * projectMultiplier;
     const subtotal = equipment + installation + maintenance;
     const vat = subtotal * 0.075;
     const total = subtotal + vat;
+    const lowEstimate = total * 0.92;
+    const highEstimate = total * 1.08;
 
-    return { base, equipment, installation, maintenance, subtotal, vat, total, qty };
+    return {
+      base,
+      equipment,
+      installation,
+      maintenance,
+      subtotal,
+      vat,
+      total,
+      qty,
+      lowEstimate,
+      highEstimate,
+    };
+  };
+
+  const getOrCreatePriceRange = () => {
+    let rangeEl = $("#estimatePriceRange");
+    if (!rangeEl && estimateResult) {
+      rangeEl = document.createElement("div");
+      rangeEl.id = "estimatePriceRange";
+      rangeEl.className = "est-price-range";
+      estimateResult.insertBefore(rangeEl, estimateResult.querySelector(".est-client") || estimateResult.firstChild);
+    }
+    return rangeEl;
   };
 
   const renderEstimate = () => {
     if (!quoteForm || !estimateResult) return;
-
     const estimate = calculateEstimate();
+
     $("#est-date").textContent = new Intl.DateTimeFormat("en-NG", {
       dateStyle: "medium",
       timeStyle: "short",
-      timeZone: "Africa/Lagos"
+      timeZone: "Africa/Lagos",
     }).format(new Date());
+
     $("#est-client-name").textContent = $("#q-name")?.value.trim() || "Prospective Client";
     $("#est-location").textContent = $("#q-location")?.value.trim() || "Nigeria";
     $("#est-proj-type").textContent = getSelectedText($("#q-type"));
 
+    const priceRange = getOrCreatePriceRange();
+    if (priceRange) {
+      priceRange.textContent = `Estimated price range: ${formatNaira(estimate.lowEstimate)} – ${formatNaira(estimate.highEstimate)}`;
+    }
+
     $("#estItems").innerHTML = `
       <div class="est-item"><span>${escapeHtml(estimate.base.label)} x ${estimate.qty}</span><span>${formatNaira(estimate.equipment)}</span></div>
       <div class="est-item"><span>Professional installation and commissioning</span><span>${formatNaira(estimate.installation)}</span></div>
-      <div class="est-item"><span>Maintenance estimate</span><span>${formatNaira(estimate.maintenance)}</span></div>
+      <div class="est-item"><span>Recommended maintenance estimate</span><span>${formatNaira(estimate.maintenance)}</span></div>
     `;
+
     $("#est-subtotal").textContent = formatNaira(estimate.subtotal);
     $("#est-vat").textContent = formatNaira(estimate.vat);
     $("#est-grand").textContent = formatNaira(estimate.total);
 
     const disclaimer = $(".est-disclaimer p");
     if (disclaimer) {
-      disclaimer.innerHTML = "<strong>Prices shown are estimated market prices and may vary depending on project requirements.</strong> Final pricing is subject to site inspection, exact specifications, brand selection, and market rates at time of order.";
+      disclaimer.innerHTML = "Prices are estimates and may change after site inspection. Final pricing depends on exact requirements, brand selection, and market conditions.";
     }
   };
 
-  ["q-ac", "q-type", "q-budget", "q-qty"].forEach((id) => {
-    $(`#${id}`)?.addEventListener("input", () => {
+  ["q-ac", "q-type", "q-budget", "q-qty", "q-install"].forEach((id) => {
+    $("#" + id)?.addEventListener("input", () => {
       if (estimateResult && !estimateResult.classList.contains("hidden")) renderEstimate();
     });
   });
@@ -445,10 +401,9 @@ document.addEventListener("DOMContentLoaded", () => {
     renderEstimate();
     estimateIdle?.classList.add("hidden");
     estimateResult?.classList.remove("hidden");
-    $("#estimateCard")?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "center" });
+    $("#estimatePriceRange")?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "center" });
   });
 
-  /* Testimonials slider */
   const track = $("#testiTrack");
   const testimonialCards = $$(".testi-card", track || document);
   const prevButton = $("#testiPrev");
@@ -470,9 +425,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const cardWidth = testimonialCards[0].getBoundingClientRect().width;
     const gap = Number.parseFloat(getComputedStyle(track).gap || "0");
     track.style.transform = `translateX(-${testiIndex * (cardWidth + gap)}px)`;
-    $$(".testi-dot", dotsWrap || document).forEach((dot, index) => {
-      dot.classList.toggle("active", index === testiIndex);
-    });
+    $$(".testi-dot", dotsWrap || document).forEach((dot, index) => dot.classList.toggle("active", index === testiIndex));
   };
 
   if (dotsWrap && testimonialCards.length) {
@@ -501,14 +454,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.addEventListener("resize", updateTestimonialSlider);
   updateTestimonialSlider();
-
   window.setInterval(() => {
     if (!track || document.hidden || prefersReducedMotion) return;
     testiIndex = testiIndex >= maxTestiIndex() ? 0 : testiIndex + 1;
     updateTestimonialSlider();
   }, 7000);
 
-  /* Form validation */
   const careerForm = $("#careerForm");
   const contactForm = $("#contactForm");
 
@@ -545,11 +496,10 @@ document.addEventListener("DOMContentLoaded", () => {
       } else if (field.type === "tel" && value && !phonePattern.test(value)) {
         message = "Enter a valid phone number.";
       } else if (field.type === "number" && value && Number(value) < Number(field.min || 0)) {
-        message = `Enter ${field.min} or more.`;
+        message = `Enter ${field.min || 1} or more.`;
       }
 
       if (!message) return;
-
       isValid = false;
       field.classList.add("field-error");
       const error = document.createElement("span");
@@ -559,7 +509,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     if (!isValid) {
-      $(".field-error", form)?.focus();
+      const firstError = $(".field-error", form);
+      firstError?.focus();
     }
 
     return isValid;
@@ -570,7 +521,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
+      .replace(/\"/g, "&quot;")
       .replace(/'/g, "&#039;");
   }
 });
